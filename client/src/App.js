@@ -1,6 +1,6 @@
 import './App.css';
-import { gql, useQuery } from "@apollo/client";
-
+import { gql } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 const query = gql`
   query ExampleQuery($data1: ID!) {
     getTodos {
@@ -10,6 +10,7 @@ const query = gql`
       userId,
       user {
         email
+        name
       }
     }
     getUsers {
@@ -25,9 +26,13 @@ const query = gql`
 `;
 
 function App() {
-  const { data, loading } = useQuery(query);
+  const { data, loading, error } = useQuery(query, {
+    variables: { data1: "1" }
+  });
 
   if (loading) return <h1>Loading...</h1>;
+
+  if (error) return <h1>Error: {error.message}</h1>;
 
   return (
     <div className="App">
@@ -36,7 +41,7 @@ function App() {
           {data.getTodos.map((todo) => (
             <tr key={todo.id}>
               <td>{todo.title}</td>
-              <td>{todo?.user?.name}</td>
+              <td>{todo?.user?.name || "No User"}</td>
             </tr>
           ))}
         </tbody>
