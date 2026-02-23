@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start GraphQL Server (Debug Mode)",
+            "type": "shell",
+            // The --inspect flag exposes the debugging port
+            "command": "node --inspect --watch index.js",
+            "options": {
+                "cwd": "${workspaceFolder}/server"
+            },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "new",
+                "clear": true
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            }
+        },
+        {
+            "label": "Start Client",
+            "type": "shell",
+            // Replace 'npm start' with your actual client command (e.g., npm run dev)
+            "command": "yarn start", 
+            "options": {
+                // Adjust this folder name if your client folder is named differently
+                "cwd": "${workspaceFolder}/client" 
+            },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                // "new" opens this in a completely separate terminal tab side-by-side
+                "panel": "new", 
+                "clear": true
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            }
+        }
+    ]
+}
